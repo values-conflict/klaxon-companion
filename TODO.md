@@ -16,6 +16,7 @@
   - a board only has to show a `State` and report a light toggle (`Session`'s `Update` and `Toggle`), so `ui/`, which draws onto any `drivers.Displayer`, is just how boards with screens do the showing
   - first thing on real hardware: leave it connected for hours and switch the Twist off and on under it, since `espradio` is young (fall back to C++ with Arduino if it can't cope)
   - the SSID and password are configuration, and must never be committed
+  - once there is a firmware `main`, have CI build it for each board, and check that `govuln-mvs` can still see what it depends on, since it loads packages with Go rather than TinyGo
 
 - capture real traffic from the Twist ([TESTING.md](TESTING.md)) to fill in what the web app doesn't show, and fold it into `protocol.md` and `faketwist/`
   - exact reply framing (trailing `;`?), the `reqData2` fields the web app ignores, and any messages it receives but never handles
