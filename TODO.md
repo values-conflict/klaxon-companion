@@ -17,7 +17,7 @@
   - first thing on real hardware: leave it connected for hours and switch the Twist off and on under it, since `espradio` is young (fall back to C++ with Arduino if it can't cope)
   - the SSID and password are configuration, and must never be committed
 
-- capture real traffic from the Twist to fill in what the web app doesn't show, and fold it into `protocol.md` and `faketwist/`
+- capture real traffic from the Twist ([TESTING.md](TESTING.md)) to fill in what the web app doesn't show, and fold it into `protocol.md` and `faketwist/`
   - exact reply framing (trailing `;`?), the `reqData2` fields the web app ignores, and any messages it receives but never handles
   - whether `SlaveUpdate` arrives unprompted or only while being polled
   - whether `PARAM_HEADLIGHTS` survives a power cycle without `SAVE_SETTINGS_COMPLETE`, and whether anything other than a client can change it (if so, re-send `start` periodically)

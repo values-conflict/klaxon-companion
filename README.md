@@ -11,6 +11,7 @@ The firmware will be built with [TinyGo](https://tinygo.org/).  Whatever doesn't
 - `protocol/` -- the [Twist's protocol](protocol.md), and the state read from it
 - `wsconn/` -- the WebSocket connection to a Twist
 - `faketwist/` -- a stand-in for a Twist
+- `cmd/twistcapture` -- records what a real Twist says ([how to run it](TESTING.md))
 
 ```console
 $ go test ./...

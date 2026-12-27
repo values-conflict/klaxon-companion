@@ -6,6 +6,7 @@ package faketwist
 import (
 	"fmt"
 	"net/http"
+	"strings"
 	"sync"
 
 	"golang.org/x/net/websocket"
@@ -96,7 +97,17 @@ func (t *Twist) replies(message string) []string {
 		defer t.mu.Unlock()
 		t.headlights = message == "PARAM_HEADLIGHTS;1;"
 
+	// the rest only ask for something, and are what cmd/twistcapture sends on top of a display's requests
+	case "GET_TWIST_TYPE;":
+		return []string{"GET_TWIST_TYPE;n;"}
+
+	case "DRIVE_ALARM;":
+		return []string{"DRIVE_ALARM;0;0;"}
+
 	default:
+		if part, ok := strings.CutPrefix(message, "VERSION;"); ok {
+			return []string{"VERSION;" + strings.TrimSuffix(part, ";") + ";1.5.0;"}
+		}
 		if t.Unexpected != nil {
 			t.Unexpected(message)
 		}
