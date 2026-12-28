@@ -1,5 +1,5 @@
 <!-- remove from file when complete; keep a double space between TODO entries so they're more readable / digestible -->
-<!-- sub-bullets (2-space indent, `-`, cuddled -- no blank line between parent and sub-bullets, nor between sibling sub-bullets) are for related side notes subordinate to the main item but distinct enough to stand alone -- use a semicolon continuation for the same thought, a sub-bullet for a related angle, and a new top-level entry for a separate concern -->
+<!-- sub-bullets (2-space indent, `-`, cuddled -- no blank line between parent and sub-bullets, nor between sibling sub-bullets) are for related side notes subordinate to the main item but distinct enough to stand alone -- use a semicolon continuation for the same thought, a sub-bullet for a related angle, and a new top-level entry for a separate concern; sub-sub-bullets are fine too -->
 
 - pick the board and screen for my own wheelchair
   - wants: small, easy to charge, easy to turn on and off (which is also how the official web app gets a turn, since the Twist only takes one client), some way to toggle the headlight, and looking like a cheap hack so nobody steals or messes with it
