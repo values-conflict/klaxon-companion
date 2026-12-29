@@ -29,7 +29,8 @@ jobs:
     steps:
       - uses: tianon/actions/checkout/composite@HEAD
 
-      # the newest Go and not the one go.mod asks for: that is a floor, and what is checked here is what would be built today
+      # the newest Go, whatever go.mod says: setup-go sets `GOTOOLCHAIN=local`, so this has to be new enough to build govuln-mvs and to write whatever `go` line the fix needs
+      # what gets judged is unaffected, since govuln-mvs scans with the Go that the `go` line names
       - uses: tianon/actions/setup-go@HEAD
         with:
           go-version: stable
@@ -70,21 +71,11 @@ jobs:
           git commit --all --file "$RUNNER_TEMP/message"
           echo 'fixed=true' >> "$GITHUB_OUTPUT"
 
-      # a pull request opened by a workflow does not start the CI workflow, so what CI would say about it has to be found out here
-      # a failure does not stop the pull request: a fix which breaks something is all the more in need of a person
-      - name: tests
-        id: tests
-        continue-on-error: true
-        run: |
-          go vet ./...
-          go test -race ./...
-          docker run --rm --volume "$PWD:/src:ro" --workdir /src --env GOFLAGS=-buildvcs=false tianon/tinygo .github/ci/tinygo.sh
-
+      # testing belongs to the CI workflow, which runs on this pull request once someone approves its runs
       - name: push the branch and open a pull request
         if: steps.fix.outputs.fixed
         env:
           GH_TOKEN: ${{ github.token }}
-          TESTS: ${{ steps.tests.outcome }}
         run: |
           branch=govuln-mvs
           title='Update `go.mod` to fix vulnerabilities this module reaches'
@@ -95,12 +86,6 @@ jobs:
               echo '```text'
               cat "$RUNNER_TEMP/report"
               echo '```'
-              echo
-              if [ "$TESTS" = 'success' ]; then
-                  echo 'The tests, including the TinyGo ones, pass with this change.'
-              else
-                  echo "**The tests fail with this change**: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-              fi
           } > "$RUNNER_TEMP/body"
 
           # credentials come from the token through gh, not from the checkout, which deliberately leaves none behind
@@ -121,13 +106,8 @@ jobs:
               gh pr create --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body"
           fi
 
-      # the pull request is for what could be fixed; these are for what needs a person, which has to fail somewhere one will see it
+      # the pull request is for what could be fixed; this is for what could not be, which has to fail somewhere a person will see it
       - if: steps.fix.outputs.status == '4'
         run: |
           echo '::error title=A person is needed::a vulnerability this module reaches cannot be fixed by editing go.mod; see the govuln-mvs -w report above'
-          exit 1
-
-      - if: steps.tests.outcome == 'failure'
-        run: |
-          echo '::error title=Tests failed::the tests do not pass; see the tests step above'
           exit 1
